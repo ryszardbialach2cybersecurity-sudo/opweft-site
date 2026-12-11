@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Install Opweft 0.5.1, create your first project, and learn how training, replay, and tool permissions work.">
+<title>Documentation | Opweft</title>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="../"><span class="mark" aria-hidden="true">◆</span>Opweft</a><nav aria-label="Main"><ul><li><a href="../">Home</a></li><li><a href="../docs/" aria-current="page">Documentation</a></li><li><a href="../about/">About</a></li></ul></nav></div></header>
+<main id="main" class="wrap">
+<div class="dochead"><h1>Documentation</h1><p class="lead">Install the 0.5.1 preview and train your first local app.</p></div>
+<div class="docs">
+  <nav aria-label="On this page" class="toc"><ul><li><a href="#install">Install</a></li><li><a href="#web">Web starter</a></li><li><a href="#train">Train and replay</a></li><li><a href="#operator">Operator tools</a></li><li><a href="#planned">Planned work</a></li></ul></nav>
+  <article class="prose" aria-label="Quickstart">
+    <section id="install"><h2>Install</h2>
+      <p>Use Python 3.11 or later. The project repository is private during the preview. Ask for collaborator access to clone it, or use the wheel if you’ve received a copy.</p>
+      <pre><code>python -m venv .venv
+source .venv/bin/activate
+python -m pip install './operational_ai_kit-0.5.1-py3-none-any.whl[web]'</code></pre>
+      <p>The <code>[web]</code> extra installs the browser starter’s dependencies. From a source checkout, you can install the same extra with <code>python -m pip install -e '.[web]'</code>.</p>
+    </section>
+    <section id="web"><h2>Start a browser app</h2>
+      <pre><code>opai startproject my_web_ai --template web
+cd my_web_ai
+python manage.py web migrate
+python manage.py web train
+python manage.py web serve</code></pre>
+      <p>Open <code>http://127.0.0.1:8000</code>. The generated <code>project.toml</code> holds settings. A private <code>.env</code> holds the generated session signing secret, and <code>.env.example</code> documents its name. The starter serves on loopback and uses unencrypted SQLite storage.</p>
+    </section>
+    <section id="train"><h2>Train and replay</h2>
+      <p>Add <code>play a song</code> with the label <code>music</code> in the browser. Run <code>python manage.py web train</code> again from the project directory. Try “I want to hear a song” in chat and check the returned intent.</p>
+      <p>Training records the examples and replay cases used for each run. Chat uses the latest run that passed all replay cases. Chat messages and labeled examples have separate storage.</p>
+      <p>For the CLI starters, run <code>python manage.py train</code> and <code>python manage.py replay</code>. The browser workflow uses <code>web train</code> and its own SQLite records.</p>
+    </section>
+    <section id="operator"><h2>Operator tools</h2>
+      <p>Create an app with <code>opai startproject my_operator --template operator</code>. This starter allows Linux memory reporting and project file listing by default. Add <code>"archive"</code> to <code>operator.allow</code> in <code>project.toml</code> to permit archiving. Chat asks before writing an archive.</p>
+      <pre><code>python manage.py ops memory
+python manage.py ops files data</code></pre>
+    </section>
+    <section id="planned"><h2>Planned work</h2>
+      <p>MCP connectors, per-tool authorization, and class-based database models are planned. The current web starter uses SQL in <code>models.py</code>, and tool execution is available through the local operator starter.</p>
+    </section>
+  </article>
+</div>
+</main>
+<footer><div class="wrap"><span>Opweft by Ryszard Bialach II</span><a href="https://github.com/ryszardbialach2cybersecurity-sudo/operational-ai-kit">GitHub · private preview</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Build local AI with Opweft, a Python framework for training, testing, and running applications on your own machine.">
+<title>Home | Opweft</title>
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="./"><span class="mark" aria-hidden="true">◆</span>Opweft</a><nav aria-label="Main"><ul><li><a href="./" aria-current="page">Home</a></li><li><a href="./docs/">Documentation</a></li><li><a href="./about/">About</a></li></ul></nav></div></header>
+<main id="main" class="wrap">
+<section class="hero">
+  <div>
+    <p class="release">0.5.1 development preview</p>
+    <h1>Build AI that runs locally.</h1>
+    <p class="lead">Opweft is a Python framework for taking a small idea from training examples to a working app. Start with a template, test against known cases, and build on it as your project grows.</p>
+    <a class="button" href="./docs/">Read the documentation</a>
+  </div>
+  <div class="terminal">
+    <p>Train a browser app</p>
+    <pre><code>opai startproject my_web_ai --template web
+cd my_web_ai
+python manage.py web migrate
+python manage.py web train</code>
+<output>Run 1: 4 examples, 3/3 replay cases passed.</output></pre>
+  </div>
+</section>
+<section class="overview">
+  <h2>What you can build</h2>
+  <div class="features">
+    <section><h3>A local model</h3><p>Run intent classification or numeric prediction from the terminal. Replace the starter’s training and prediction functions with your own.</p></section>
+    <section><h3>A browser interface</h3><p>Add labeled examples through a form, train from SQLite, and chat with a model that passed your replay cases.</p></section>
+    <section><h3>A local operator</h3><p>Inspect memory, list project files, or archive a project folder using operations you explicitly enable.</p></section>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Opweft by Ryszard Bialach II</span><a href="https://github.com/ryszardbialach2cybersecurity-sudo/operational-ai-kit">GitHub · private preview</a></div></footer>
+</body>
+</html>
