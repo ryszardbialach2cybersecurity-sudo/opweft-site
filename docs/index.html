@@ -13,7 +13,7 @@
 <main id="main" class="wrap">
 <div class="dochead"><h1>Documentation</h1><p class="lead">Install the 0.5.1 preview and train your first local app.</p></div>
 <div class="docs">
-  <nav aria-label="On this page" class="toc"><ul><li><a href="#install">Install</a></li><li><a href="#web">Web starter</a></li><li><a href="#train">Train and replay</a></li><li><a href="#operator">Operator tools</a></li><li><a href="#planned">Planned work</a></li></ul></nav>
+  <nav aria-label="On this page" class="toc"><ul><li><a href="#install">Install</a></li><li><a href="#web">Web starter</a></li><li><a href="#train">Train and replay</a></li><li><a href="#operator">Operator tools</a></li><li><a href="#image-sorter">Image sorter roadmap</a></li><li><a href="#planned">Planned work</a></li></ul></nav>
   <article class="prose" aria-label="Quickstart">
     <section id="install"><h2>Install</h2>
       <p>Use Python 3.11 or later. The project repository is private during the preview. Ask for collaborator access to clone it, or use the wheel if you’ve received a copy.</p>
@@ -39,6 +39,10 @@ python manage.py web serve</code></pre>
       <p>Create an app with <code>opai startproject my_operator --template operator</code>. This starter allows Linux memory reporting and project file listing by default. Add <code>"archive"</code> to <code>operator.allow</code> in <code>project.toml</code> to permit archiving. Chat asks before writing an archive.</p>
       <pre><code>python manage.py ops memory
 python manage.py ops files data</code></pre>
+    </section>
+    <section id="image-sorter"><h2>Local image sorter roadmap</h2>
+      <p><strong>Status: Planned.</strong> Opweft’s next build is a local dry run for sorting images into project folders. It will read a folder you choose and use filenames, available metadata, and text extracted locally from images to suggest destinations.</p>
+      <p>Each suggestion will show its evidence. Images with weak or conflicting clues will be marked for review. The dry run leaves the images in place. A later release is planned to apply approved moves, create missing category folders, prevent overwrites, and record enough information to undo a batch.</p>
     </section>
     <section id="planned"><h2>Planned work</h2>
       <p>MCP connectors, per-tool authorization, and class-based database models are planned. The current web starter uses SQL in <code>models.py</code>, and tool execution is available through the local operator starter.</p>
