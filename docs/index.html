@@ -1,28 +1,59 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="OPWEFT 0.8.3 getting started and model management documentation."><title>Documentation | OPWEFT</title><link rel="stylesheet" href="../site.css"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="../"><span class="mark" aria-hidden="true">◆</span>OPWEFT</a><nav aria-label="Main navigation"><ul><li><a href="../">Home</a></li><li><a href="./" aria-current="page">Documentation</a></li><li><a href="../developers/">Developer Updates</a></li><li><a href="../about/">About</a></li></ul></nav></div></header>
-<main id="main" class="wrap"><div class="pagehead"><p class="eyebrow">Developer documentation · v0.8.3</p><h1>Build at your own pace.</h1><p class="lead">A practical guide to local projects, model discovery, neural experiments, and transparent development.</p></div><article class="prose"><div class="note">These commands target the experimental 0.8.3 wheel and local development environment. The CLI includes real local integrations but is not a production-ready remote management service.</div>
-<section id="install"><h2>Install and create a project</h2><p>Install the wheel into a virtual environment. Replace the wheel path with the location on your own machine.</p><pre><code>python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install ./opweft-0.8.3-py3-none-any.whl
-opai --version
-opai new studio --profile hybrid --apply
-cd studio
-python manage.py doctor</code></pre><p>Available profiles: <code>core</code>, <code>inference</code>, <code>neural</code>, <code>hybrid</code>. Project creation previews by default; <code>--apply</code> writes generated files.</p></section>
-<section id="model-management"><h2>Unified model management</h2><p>The local model registry separates model records, runtime deployments, and project aliases. Declared capabilities are not automatically verified.</p><pre><code>python manage.py models discover
-python manage.py models list
-python manage.py models checkpoints
-python manage.py models aliases
-python manage.py knowledge</code></pre><p><code>models discover</code> queries a local Ollama instance through its tags API. It does not download or launch models. <code>models checkpoints</code> registers OPWEFT neural checkpoint artifacts without deserializing their contents.</p><p>Register an alias after obtaining a real model ID from <code>models list</code>:</p><pre><code>python manage.py models alias \
-  --alias primary \
-  --model-id mdl_YOUR_MODEL_ID \
-  --capability language.generate</code></pre><p>Aliases are persisted for project use; automatic alias-based inference routing is not yet implemented.</p></section>
-<section id="inference"><h2>Local model inference</h2><p>For a model already installed and served by Ollama:</p><pre><code>ollama list
-python manage.py infer --provider ollama \
-  --model llama3.2:3b \
-  --prompt "Describe a neural network in two sentences."</code></pre><p>Use a model identifier actually present in <code>ollama list</code>. This preview restricts supported Ollama access to the local host.</p></section>
-<section id="neural"><h2>Neural development</h2><p>Install PyTorch separately for the training backend. A small XOR experiment is included as a reproducible smoke test—not a general benchmark of intelligence.</p><pre><code>python -m pip install torch
-python manage.py train --task xor --epochs 500 --seed 42
-python manage.py artifacts list
-python manage.py artifacts verify</code></pre></section>
-<section id="dashboard"><h2>Local developer dashboard</h2><pre><code>python manage.py runserver --debug</code></pre><p>Open <code>http://127.0.0.1:8765/</code> for the local developer dashboard or <code>/models</code> for the read-only inventory. Metadata writes currently use the CLI.</p></section>
-<section id="security"><h2>Security and current limitations</h2><p>Bind development interfaces to loopback. Do not expose them through public reverse proxies, port forwarding, or untrusted networks. Store API credentials outside distributable builds; secret-reference configuration is not yet a complete secrets manager.</p><p>Remote authenticated inference, production account management, full Django integration, automated model validation, and remote provisioning remain future work. Audit logs in this prototype are not tamper-proof against a privileged local attacker.</p></section>
-<section id="participate"><h2>Follow development</h2><p>Read the <a href="../developers/">Developer Updates</a> for verified milestones, limitations and the upcoming work. The <a href="https://github.com/ryszardbialach2cybersecurity-sudo/operational-ai-kit">source repository</a> is the natural place for contributing when public access and contribution guidelines are available.</p></section></article></main><footer><div class="wrap"><span>OPWEFT · Developer documentation</span><a href="../developers/">Release updates</a></div></footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore the OPWEFT 0.8.3 developer preview. A practical reference for building projects, connecting models, training small neural networks, and inspecting what happened."><title>Documentation home | OPWEFT Docs</title><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../docs/docs.css"><script defer src="../docs/docs.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="../"><span class="mark" aria-hidden="true">◆</span>OPWEFT</a><nav aria-label="Main navigation"><ul><li><a href="../">Home</a></li><li><a href="./" aria-current="page">Documentation</a></li><li><a href="../developers/">Developer Updates</a></li><li><a href="../about/">About</a></li></ul></nav></div></header><main id="main" class="wrap docs-shell"><nav class="docs-tree" aria-label="Documentation directory"><div class="tree-heading">DOCS <span>v0.8.3</span></div><label class="search-caption" for="doc-search">Find a guide</label><input id="doc-search" class="docs-search" type="search" placeholder="Filter the directory…" autocomplete="off"><div class="tree-group"><div class="tree-group-title">Start here</div><ul><li><a class="tree-link" href="./" aria-current="page">Overview</a></li><li><a class="tree-link" href="getting-started/" >Getting started</a></li></ul></div><div class="tree-group"><div class="tree-group-title">Build &amp; connect</div><ul><li><a class="tree-link" href="first-neural-model/" >Create your first neural model</a></li><li><a class="tree-link" href="connect-model/" >Connect a working model</a></li><li><a class="tree-link" href="adapters/" >Adapters &amp; capabilities</a></li></ul></div><div class="tree-group"><div class="tree-group-title">Manage &amp; observe</div><ul><li><a class="tree-link" href="model-registry/" >Model registry</a></li><li><a class="tree-link" href="artifacts/" >Artifacts &amp; experiments</a></li><li><a class="tree-link" href="debugging/" >Debugging &amp; diagnostics</a></li><li><a class="tree-link" href="knowledge/" >Framework knowledge</a></li></ul></div><div class="tree-group"><div class="tree-group-title">Reference</div><ul><li><a class="tree-link" href="cli-reference/" >CLI &amp; API reference</a></li><li><a class="tree-link" href="security/" >Security &amp; limitations</a></li></ul></div><p class="tree-foot">Local developer preview · <a href="../developers/">Release updates ↗</a></p></nav><article class="docs-article"><div class="docs-breadcrumb"><a href="./">Documentation</a> <span aria-hidden="true">/</span> Documentation home</div><p class="eyebrow">OPWEFT 0.8.3 · Developer guide</p><h1>Start here</h1><p class="lead">Explore the OPWEFT 0.8.3 developer preview. A practical reference for building projects, connecting models, training small neural networks, and inspecting what happened.</p><div class="prose docs-body"><blockquote>
+<p><strong>Developer preview — v0.8.3.</strong> OPWEFT has working local inference, an XOR training smoke test, a registry, and a localhost read-only dashboard. This documentation distinguishes verified functionality from planned systems.</p>
+</blockquote>
+<h2>Choose your path</h2>
+<table>
+<thead>
+<tr>
+  <th>Goal</th>
+  <th>Guide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Generate a project</td>
+  <td><a href="getting-started/">Getting started</a></td>
+</tr>
+<tr>
+  <td>Train your own small neural network</td>
+  <td><a href="first-neural-model/">Create your first neural model</a></td>
+</tr>
+<tr>
+  <td>Connect an existing LLM</td>
+  <td><a href="connect-model/">Connect a working model</a></td>
+</tr>
+<tr>
+  <td>Discover and organize resources</td>
+  <td><a href="model-registry/">Model registry and aliases</a></td>
+</tr>
+<tr>
+  <td>Inspect checkpoints and history</td>
+  <td><a href="artifacts/">Artifacts and experiments</a></td>
+</tr>
+<tr>
+  <td>Investigate failures</td>
+  <td><a href="debugging/">Debugging and diagnostics</a></td>
+</tr>
+<tr>
+  <td>Understand restrictions</td>
+  <td><a href="security/">Security and limitations</a></td>
+</tr>
+</tbody>
+</table>
+<h2>Your first project in three commands</h2>
+<pre><code class="language-bash">opai new my_lab --profile hybrid --apply
+cd my_lab
+python manage.py doctor
+</code></pre>
+<p>The generated <code>manage.py</code> is the project command entry point. You can add PyTorch later or connect to a locally running Ollama model. No inference weights or external API credentials are bundled in the base wheel.</p>
+<h2>What is working</h2>
+<ul>
+<li>Four independent project profiles (<code>core</code>, <code>inference</code>, <code>neural</code>, <code>hybrid</code>).</li>
+<li>Local Ollama text generation; optional external OpenAI and Anthropic adapters (not live provider-tested).</li>
+<li>PyTorch XOR training and checkpoint creation.</li>
+<li>Model discovery, checkpoint registration, capability declarations, project aliases, and deployment descriptors.</li>
+<li>SQLite-backed model/artifact metadata with integrity hashes, plus a local debug and model inventory UI.</li>
+</ul>
+<h2>Next milestones</h2>
+<p>Automated capability tests, alias-based inference routing, remote authenticated endpoints, production identity and secrets management, broader training architectures, and full Django integration are <strong>planned, not shipped</strong>.</p>
+</div><div class="docs-bottom"><a href="./">← All documentation</a><a href="../developers/">Developer updates →</a></div></article></main><footer><div class="wrap"><span>OPWEFT · Developer documentation · v0.8.3</span><a href="../developers/">Release updates</a></div></footer></body></html>

@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A concise index of the developer commands implemented by the current package."><title>CLI reference | OPWEFT Docs</title><link rel="stylesheet" href="../../site.css"><link rel="stylesheet" href="../../docs/docs.css"><script defer src="../../docs/docs.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="../../"><span class="mark" aria-hidden="true">◆</span>OPWEFT</a><nav aria-label="Main navigation"><ul><li><a href="../../">Home</a></li><li><a href="../" aria-current="page">Documentation</a></li><li><a href="../../developers/">Developer Updates</a></li><li><a href="../../about/">About</a></li></ul></nav></div></header><main id="main" class="wrap docs-shell"><nav class="docs-tree" aria-label="Documentation directory"><div class="tree-heading">DOCS <span>v0.8.3</span></div><label class="search-caption" for="doc-search">Find a guide</label><input id="doc-search" class="docs-search" type="search" placeholder="Filter the directory…" autocomplete="off"><div class="tree-group"><div class="tree-group-title">Start here</div><ul><li><a class="tree-link" href="../" >Overview</a></li><li><a class="tree-link" href="../getting-started/" >Getting started</a></li></ul></div><div class="tree-group"><div class="tree-group-title">Build &amp; connect</div><ul><li><a class="tree-link" href="../first-neural-model/" >Create your first neural model</a></li><li><a class="tree-link" href="../connect-model/" >Connect a working model</a></li><li><a class="tree-link" href="../adapters/" >Adapters &amp; capabilities</a></li></ul></div><div class="tree-group"><div class="tree-group-title">Manage &amp; observe</div><ul><li><a class="tree-link" href="../model-registry/" >Model registry</a></li><li><a class="tree-link" href="../artifacts/" >Artifacts &amp; experiments</a></li><li><a class="tree-link" href="../debugging/" >Debugging &amp; diagnostics</a></li><li><a class="tree-link" href="../knowledge/" >Framework knowledge</a></li></ul></div><div class="tree-group"><div class="tree-group-title">Reference</div><ul><li><a class="tree-link" href="./" aria-current="page">CLI &amp; API reference</a></li><li><a class="tree-link" href="../security/" >Security &amp; limitations</a></li></ul></div><p class="tree-foot">Local developer preview · <a href="../../developers/">Release updates ↗</a></p></nav><article class="docs-article"><div class="docs-breadcrumb"><a href="../">Documentation</a> <span aria-hidden="true">/</span> CLI reference</div><p class="eyebrow">OPWEFT 0.8.3 · Developer guide</p><h1>Commands in v0.8.3</h1><p class="lead">A concise index of the developer commands implemented by the current package.</p><div class="prose docs-body"><h2>Global CLI</h2>
+<pre><code class="language-bash">opai --version
+opai --help
+opai new myproject --profile hybrid          # preview
+opai new myproject --profile hybrid --apply  # write project
+opai doctor
+</code></pre>
+<h2>Inside a project</h2>
+<pre><code class="language-bash">python manage.py doctor
+python manage.py runserver --debug
+python manage.py adapters list
+python manage.py adapters probe ollama
+python manage.py infer --provider ollama --model llama3.2:3b --prompt &quot;Hello&quot;
+python manage.py train --task xor --epochs 500 --seed 42
+python manage.py artifacts list
+python manage.py artifacts verify
+python manage.py debug inspect
+python manage.py models discover
+python manage.py models list
+python manage.py models checkpoints
+python manage.py models aliases
+python manage.py deployments list
+python manage.py knowledge
+</code></pre>
+<p>Additional commands and options: <a href="../model-registry/">Model registry</a>, <a href="../first-neural-model/">Neural model</a>, and <a href="../connect-model/">Inference</a>.</p>
+<h2>Development server routes</h2>
+<table>
+<thead>
+<tr>
+  <th>Route</th>
+  <th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>/</code></td>
+  <td>Local developer homepage</td>
+</tr>
+<tr>
+  <td><code>/models</code></td>
+  <td>Read-only Model Manager</td>
+</tr>
+<tr>
+  <td><code>/health</code></td>
+  <td>Health endpoint</td>
+</tr>
+<tr>
+  <td><code>/api/v1/project</code></td>
+  <td>Project metadata</td>
+</tr>
+<tr>
+  <td><code>/api/v1/artifacts</code></td>
+  <td>Artifact inventory</td>
+</tr>
+<tr>
+  <td><code>/api/v1/runs</code></td>
+  <td>Safe run metadata</td>
+</tr>
+<tr>
+  <td><code>/api/v1/models</code></td>
+  <td>Model metadata</td>
+</tr>
+<tr>
+  <td><code>/api/v1/deployments</code></td>
+  <td>Deployment descriptors</td>
+</tr>
+<tr>
+  <td><code>/api/v1/model-aliases</code></td>
+  <td>Alias records</td>
+</tr>
+<tr>
+  <td><code>/api/v1/framework-knowledge</code></td>
+  <td>Framework facts</td>
+</tr>
+</tbody>
+</table>
+<p>These local endpoints are for development and <strong>not</strong> a public authenticated API.</p>
+</div><div class="docs-bottom"><a href="../">← All documentation</a><a href="../../developers/">Developer updates →</a></div></article></main><footer><div class="wrap"><span>OPWEFT · Developer documentation · v0.8.3</span><a href="../../developers/">Release updates</a></div></footer></body></html>

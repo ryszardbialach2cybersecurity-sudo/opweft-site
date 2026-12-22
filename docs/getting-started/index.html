@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Prepare a Python environment, install the wheel, select a project profile, and run the local developer dashboard."><title>Getting started | OPWEFT Docs</title><link rel="stylesheet" href="../../site.css"><link rel="stylesheet" href="../../docs/docs.css"><script defer src="../../docs/docs.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="../../"><span class="mark" aria-hidden="true">◆</span>OPWEFT</a><nav aria-label="Main navigation"><ul><li><a href="../../">Home</a></li><li><a href="../" aria-current="page">Documentation</a></li><li><a href="../../developers/">Developer Updates</a></li><li><a href="../../about/">About</a></li></ul></nav></div></header><main id="main" class="wrap docs-shell"><nav class="docs-tree" aria-label="Documentation directory"><div class="tree-heading">DOCS <span>v0.8.3</span></div><label class="search-caption" for="doc-search">Find a guide</label><input id="doc-search" class="docs-search" type="search" placeholder="Filter the directory…" autocomplete="off"><div class="tree-group"><div class="tree-group-title">Start here</div><ul><li><a class="tree-link" href="../" >Overview</a></li><li><a class="tree-link" href="./" aria-current="page">Getting started</a></li></ul></div><div class="tree-group"><div class="tree-group-title">Build &amp; connect</div><ul><li><a class="tree-link" href="../first-neural-model/" >Create your first neural model</a></li><li><a class="tree-link" href="../connect-model/" >Connect a working model</a></li><li><a class="tree-link" href="../adapters/" >Adapters &amp; capabilities</a></li></ul></div><div class="tree-group"><div class="tree-group-title">Manage &amp; observe</div><ul><li><a class="tree-link" href="../model-registry/" >Model registry</a></li><li><a class="tree-link" href="../artifacts/" >Artifacts &amp; experiments</a></li><li><a class="tree-link" href="../debugging/" >Debugging &amp; diagnostics</a></li><li><a class="tree-link" href="../knowledge/" >Framework knowledge</a></li></ul></div><div class="tree-group"><div class="tree-group-title">Reference</div><ul><li><a class="tree-link" href="../cli-reference/" >CLI &amp; API reference</a></li><li><a class="tree-link" href="../security/" >Security &amp; limitations</a></li></ul></div><p class="tree-foot">Local developer preview · <a href="../../developers/">Release updates ↗</a></p></nav><article class="docs-article"><div class="docs-breadcrumb"><a href="../">Documentation</a> <span aria-hidden="true">/</span> Getting started</div><p class="eyebrow">OPWEFT 0.8.3 · Developer guide</p><h1>Create your first OPWEFT project</h1><p class="lead">Prepare a Python environment, install the wheel, select a project profile, and run the local developer dashboard.</p><div class="prose docs-body"><h2>Requirements</h2>
+<ul>
+<li>Python <strong>3.11 or newer</strong> and a terminal.</li>
+<li>OPWEFT <code>0.8.3</code> wheel acquired from your approved project distribution.</li>
+<li>Optional: Ollama running locally for pretrained model inference; PyTorch for neural training.</li>
+</ul>
+<h2>Install</h2>
+<p>Use a project-level virtual environment. Replace the wheel path with the actual downloaded location.</p>
+<pre><code class="language-bash">mkdir -p ~/Projects/opweft-quickstart
+cd ~/Projects/opweft-quickstart
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install /path/to/opweft-0.8.3-py3-none-any.whl
+opai --version
+</code></pre>
+<h2>Choose a profile</h2>
+<table>
+<thead>
+<tr>
+  <th>Profile</th>
+  <th>Includes</th>
+  <th>No requirement for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>core</code></td>
+  <td>Application scaffold and developer tooling</td>
+  <td>An AI model</td>
+</tr>
+<tr>
+  <td><code>inference</code></td>
+  <td>Model-provider inference project</td>
+  <td>PyTorch training</td>
+</tr>
+<tr>
+  <td><code>neural</code></td>
+  <td>Neural training and inference development</td>
+  <td>Ollama or cloud API</td>
+</tr>
+<tr>
+  <td><code>hybrid</code></td>
+  <td>Both inference and training paths</td>
+  <td>A particular model provider</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">opai new my_lab --profile hybrid  # preview only
+opai new my_lab --profile hybrid --apply
+cd my_lab
+python manage.py doctor
+</code></pre>
+<p>Project creation does not automatically download model weights, install drivers, or contact external providers.</p>
+<h2>Start the dashboard</h2>
+<pre><code class="language-bash">python manage.py runserver --debug
+</code></pre>
+<p>Open <code>http://127.0.0.1:8765/</code>; view the model inventory at <code>/models</code>. The development server is <strong>localhost-only</strong> and not an authenticated production console.</p>
+<h2>Generated structure</h2>
+<pre><code class="language-text">my_lab/
+├── manage.py
+├── opweft.toml
+├── apps/
+├── adapters/
+├── neural/
+├── runtime/
+├── deployment/
+└── tests/
+</code></pre>
+<p>Next: <a href="../connect-model/">Connect a working model</a> or <a href="../first-neural-model/">Train your first model</a>.</p>
+</div><div class="docs-bottom"><a href="../">← All documentation</a><a href="../../developers/">Developer updates →</a></div></article></main><footer><div class="wrap"><span>OPWEFT · Developer documentation · v0.8.3</span><a href="../../developers/">Release updates</a></div></footer></body></html>

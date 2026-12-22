@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Learn how declared adapters differ from operationally verified model capabilities."><title>Adapters and capabilities | OPWEFT Docs</title><link rel="stylesheet" href="../../site.css"><link rel="stylesheet" href="../../docs/docs.css"><script defer src="../../docs/docs.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="../../"><span class="mark" aria-hidden="true">◆</span>OPWEFT</a><nav aria-label="Main navigation"><ul><li><a href="../../">Home</a></li><li><a href="../" aria-current="page">Documentation</a></li><li><a href="../../developers/">Developer Updates</a></li><li><a href="../../about/">About</a></li></ul></nav></div></header><main id="main" class="wrap docs-shell"><nav class="docs-tree" aria-label="Documentation directory"><div class="tree-heading">DOCS <span>v0.8.3</span></div><label class="search-caption" for="doc-search">Find a guide</label><input id="doc-search" class="docs-search" type="search" placeholder="Filter the directory…" autocomplete="off"><div class="tree-group"><div class="tree-group-title">Start here</div><ul><li><a class="tree-link" href="../" >Overview</a></li><li><a class="tree-link" href="../getting-started/" >Getting started</a></li></ul></div><div class="tree-group"><div class="tree-group-title">Build &amp; connect</div><ul><li><a class="tree-link" href="../first-neural-model/" >Create your first neural model</a></li><li><a class="tree-link" href="../connect-model/" >Connect a working model</a></li><li><a class="tree-link" href="./" aria-current="page">Adapters &amp; capabilities</a></li></ul></div><div class="tree-group"><div class="tree-group-title">Manage &amp; observe</div><ul><li><a class="tree-link" href="../model-registry/" >Model registry</a></li><li><a class="tree-link" href="../artifacts/" >Artifacts &amp; experiments</a></li><li><a class="tree-link" href="../debugging/" >Debugging &amp; diagnostics</a></li><li><a class="tree-link" href="../knowledge/" >Framework knowledge</a></li></ul></div><div class="tree-group"><div class="tree-group-title">Reference</div><ul><li><a class="tree-link" href="../cli-reference/" >CLI &amp; API reference</a></li><li><a class="tree-link" href="../security/" >Security &amp; limitations</a></li></ul></div><p class="tree-foot">Local developer preview · <a href="../../developers/">Release updates ↗</a></p></nav><article class="docs-article"><div class="docs-breadcrumb"><a href="../">Documentation</a> <span aria-hidden="true">/</span> Adapters and capabilities</div><p class="eyebrow">OPWEFT 0.8.3 · Developer guide</p><h1>Connect services without hard-coding them</h1><p class="lead">Learn how declared adapters differ from operationally verified model capabilities.</p><div class="prose docs-body"><h2>Discover supported adapters</h2>
+<pre><code class="language-bash">python manage.py adapters list
+python manage.py adapters probe ollama
+</code></pre>
+<p>The current application declares Ollama, OpenAI, Anthropic, PyTorch, and custom HTTP adapter concepts. Actual implementation depth varies: local Ollama inference and PyTorch XOR training have been exercised; cloud adapters require compatible remote accounts and have not undergone live provider certification.</p>
+<h2>Capability vocabulary</h2>
+<table>
+<thead>
+<tr>
+  <th>Capability</th>
+  <th>Purpose</th>
+  <th>Current state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>language.generate</code></td>
+  <td>Text generation</td>
+  <td>Live local Ollama tested</td>
+</tr>
+<tr>
+  <td><code>neural.predict</code></td>
+  <td>Structured neural prediction</td>
+  <td>Declared for registered checkpoints; arbitrary inference not yet general</td>
+</tr>
+<tr>
+  <td>Training of XOR network</td>
+  <td>Weight optimization and checkpoints</td>
+  <td>PyTorch smoke test implemented</td>
+</tr>
+</tbody>
+</table>
+<p>Model discovery provides <strong>declarations</strong>, not independent proof. A future capability validator will run contract-specific tests before marking a resource verified.</p>
+<h2>Connection security</h2>
+<p>Loopback Ollama URLs are intentionally enforced. Do not use port forwarding or public reverse proxies to bypass this restriction. Production authenticated API transport and provider lifecycle controls are future work.</p>
+</div><div class="docs-bottom"><a href="../">← All documentation</a><a href="../../developers/">Developer updates →</a></div></article></main><footer><div class="wrap"><span>OPWEFT · Developer documentation · v0.8.3</span><a href="../../developers/">Release updates</a></div></footer></body></html>

@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Use OPWEFT developer diagnostics to inspect a project, provider configuration, and recorded events without bypassing security."><title>Debugging and diagnostics | OPWEFT Docs</title><link rel="stylesheet" href="../../site.css"><link rel="stylesheet" href="../../docs/docs.css"><script defer src="../../docs/docs.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="../../"><span class="mark" aria-hidden="true">◆</span>OPWEFT</a><nav aria-label="Main navigation"><ul><li><a href="../../">Home</a></li><li><a href="../" aria-current="page">Documentation</a></li><li><a href="../../developers/">Developer Updates</a></li><li><a href="../../about/">About</a></li></ul></nav></div></header><main id="main" class="wrap docs-shell"><nav class="docs-tree" aria-label="Documentation directory"><div class="tree-heading">DOCS <span>v0.8.3</span></div><label class="search-caption" for="doc-search">Find a guide</label><input id="doc-search" class="docs-search" type="search" placeholder="Filter the directory…" autocomplete="off"><div class="tree-group"><div class="tree-group-title">Start here</div><ul><li><a class="tree-link" href="../" >Overview</a></li><li><a class="tree-link" href="../getting-started/" >Getting started</a></li></ul></div><div class="tree-group"><div class="tree-group-title">Build &amp; connect</div><ul><li><a class="tree-link" href="../first-neural-model/" >Create your first neural model</a></li><li><a class="tree-link" href="../connect-model/" >Connect a working model</a></li><li><a class="tree-link" href="../adapters/" >Adapters &amp; capabilities</a></li></ul></div><div class="tree-group"><div class="tree-group-title">Manage &amp; observe</div><ul><li><a class="tree-link" href="../model-registry/" >Model registry</a></li><li><a class="tree-link" href="../artifacts/" >Artifacts &amp; experiments</a></li><li><a class="tree-link" href="./" aria-current="page">Debugging &amp; diagnostics</a></li><li><a class="tree-link" href="../knowledge/" >Framework knowledge</a></li></ul></div><div class="tree-group"><div class="tree-group-title">Reference</div><ul><li><a class="tree-link" href="../cli-reference/" >CLI &amp; API reference</a></li><li><a class="tree-link" href="../security/" >Security &amp; limitations</a></li></ul></div><p class="tree-foot">Local developer preview · <a href="../../developers/">Release updates ↗</a></p></nav><article class="docs-article"><div class="docs-breadcrumb"><a href="../">Documentation</a> <span aria-hidden="true">/</span> Debugging and diagnostics</div><p class="eyebrow">OPWEFT 0.8.3 · Developer guide</p><h1>Make failures understandable</h1><p class="lead">Use OPWEFT developer diagnostics to inspect a project, provider configuration, and recorded events without bypassing security.</p><div class="prose docs-body"><h2>Run local checks</h2>
+<pre><code class="language-bash">python manage.py doctor
+python manage.py debug inspect
+python manage.py adapters list
+python manage.py adapters probe ollama
+</code></pre>
+<p>The Ollama probe explicitly contacts your local runtime. The local debug inspector shows redacted audit information rather than arbitrary runtime secrets.</p>
+<h2>Develop with the dashboard</h2>
+<pre><code class="language-bash">python manage.py runserver --debug
+</code></pre>
+<p>Browse <code>http://127.0.0.1:8765/</code> or <code>/models</code>. The <code>--debug</code> flag is intended for <strong>local developer use only</strong>.</p>
+<h2>Common errors</h2>
+<table>
+<thead>
+<tr>
+  <th>Symptom</th>
+  <th>Suggested check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>Provider HTTP 404</code></td>
+  <td>Check <code>ollama list</code>; the requested model may not be installed.</td>
+</tr>
+<tr>
+  <td>Unable to reach Ollama</td>
+  <td>Check service state and <code>http://127.0.0.1:11434/api/tags</code>.</td>
+</tr>
+<tr>
+  <td><code>ModuleNotFoundError: torch</code></td>
+  <td>Install the optional PyTorch dependency in the active environment.</td>
+</tr>
+<tr>
+  <td>Profile restriction on <code>infer</code></td>
+  <td>Use an <code>inference</code> or <code>hybrid</code> project.</td>
+</tr>
+<tr>
+  <td>The browser shows an old template</td>
+  <td>Restart the server; older generated source files are not automatically rewritten.</td>
+</tr>
+</tbody>
+</table>
+<h2>Planned inspector improvements</h2>
+<p>Full distributed tracing, tensor/gradient visualization, linked source locations, actionable adapter diagnostics and protected remote debugging <strong>are proposed</strong>, not features already shipped.</p>
+</div><div class="docs-bottom"><a href="../">← All documentation</a><a href="../../developers/">Developer updates →</a></div></article></main><footer><div class="wrap"><span>OPWEFT · Developer documentation · v0.8.3</span><a href="../../developers/">Release updates</a></div></footer></body></html>

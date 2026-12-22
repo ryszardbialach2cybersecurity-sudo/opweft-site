@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Run the included PyTorch XOR training experiment and inspect its reproducible checkpoint and recorded metrics."><title>Create your first neural model | OPWEFT Docs</title><link rel="stylesheet" href="../../site.css"><link rel="stylesheet" href="../../docs/docs.css"><script defer src="../../docs/docs.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="../../"><span class="mark" aria-hidden="true">◆</span>OPWEFT</a><nav aria-label="Main navigation"><ul><li><a href="../../">Home</a></li><li><a href="../" aria-current="page">Documentation</a></li><li><a href="../../developers/">Developer Updates</a></li><li><a href="../../about/">About</a></li></ul></nav></div></header><main id="main" class="wrap docs-shell"><nav class="docs-tree" aria-label="Documentation directory"><div class="tree-heading">DOCS <span>v0.8.3</span></div><label class="search-caption" for="doc-search">Find a guide</label><input id="doc-search" class="docs-search" type="search" placeholder="Filter the directory…" autocomplete="off"><div class="tree-group"><div class="tree-group-title">Start here</div><ul><li><a class="tree-link" href="../" >Overview</a></li><li><a class="tree-link" href="../getting-started/" >Getting started</a></li></ul></div><div class="tree-group"><div class="tree-group-title">Build &amp; connect</div><ul><li><a class="tree-link" href="./" aria-current="page">Create your first neural model</a></li><li><a class="tree-link" href="../connect-model/" >Connect a working model</a></li><li><a class="tree-link" href="../adapters/" >Adapters &amp; capabilities</a></li></ul></div><div class="tree-group"><div class="tree-group-title">Manage &amp; observe</div><ul><li><a class="tree-link" href="../model-registry/" >Model registry</a></li><li><a class="tree-link" href="../artifacts/" >Artifacts &amp; experiments</a></li><li><a class="tree-link" href="../debugging/" >Debugging &amp; diagnostics</a></li><li><a class="tree-link" href="../knowledge/" >Framework knowledge</a></li></ul></div><div class="tree-group"><div class="tree-group-title">Reference</div><ul><li><a class="tree-link" href="../cli-reference/" >CLI &amp; API reference</a></li><li><a class="tree-link" href="../security/" >Security &amp; limitations</a></li></ul></div><p class="tree-foot">Local developer preview · <a href="../../developers/">Release updates ↗</a></p></nav><article class="docs-article"><div class="docs-breadcrumb"><a href="../">Documentation</a> <span aria-hidden="true">/</span> Create your first neural model</div><p class="eyebrow">OPWEFT 0.8.3 · Developer guide</p><h1>Train, measure, and save weights</h1><p class="lead">Run the included PyTorch XOR training experiment and inspect its reproducible checkpoint and recorded metrics.</p><div class="prose docs-body"><blockquote>
+<p><strong>Scope:</strong> the shipped <code>train</code> command implements an XOR neural-network smoke test. It does not yet provide a general architecture generator, arbitrary datasets, or automatic model promotion.</p>
+</blockquote>
+<h2>Prerequisites</h2>
+<p>Create a <code>neural</code> or <code>hybrid</code> project using <a href="../getting-started/">Getting started</a>. Then install PyTorch appropriate to your CPU/GPU environment.</p>
+<pre><code class="language-bash">python -m pip install torch
+python manage.py doctor
+</code></pre>
+<h2>Train the example network</h2>
+<pre><code class="language-bash">python manage.py train --task xor --epochs 500 --seed 42
+</code></pre>
+<p>This runs an actual PyTorch optimization, changing trainable weights. The command reports loss, accuracy on the four XOR cases, duration, and artifact identifiers. <strong>Accuracy on XOR does not establish general-purpose intelligence or held-out generalization.</strong></p>
+<p>Customize training parameters supported in v0.8.3:</p>
+<pre><code class="language-bash">python manage.py train --task xor   --epochs 500   --learning-rate 0.05   --seed 42
+</code></pre>
+<h2>Inspect the results</h2>
+<pre><code class="language-bash">python manage.py artifacts list
+python manage.py artifacts verify
+python manage.py models checkpoints
+python manage.py models list
+</code></pre>
+<p>Checkpoint artifacts are tracked by ID and content hash. The registry can register checkpoint metadata <strong>without loading untrusted checkpoint contents</strong>.</p>
+<h2>What is next?</h2>
+<p>A general neural model builder, dataset management, additional architectures, model promotion gates, validation splits, and trainable visual graphs are planned. The registry's <code>neural.predict</code> capability declaration is not yet an automated proof that an arbitrary checkpoint is executable.</p>
+<p>Related: <a href="../artifacts/">Artifacts and experiments</a> · <a href="../model-registry/">Model registry</a>.</p>
+</div><div class="docs-bottom"><a href="../">← All documentation</a><a href="../../developers/">Developer updates →</a></div></article></main><footer><div class="wrap"><span>OPWEFT · Developer documentation · v0.8.3</span><a href="../../developers/">Release updates</a></div></footer></body></html>
