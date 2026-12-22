@@ -1,55 +1,28 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Install Opweft 0.5.1, create your first project, and learn how training, replay, and tool permissions work.">
-<title>Documentation | Opweft</title>
-<link rel="stylesheet" href="../site.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap bar"><a class="brand" href="../"><span class="mark" aria-hidden="true">◆</span>Opweft</a><nav aria-label="Main"><ul><li><a href="../">Home</a></li><li><a href="../docs/" aria-current="page">Documentation</a></li><li><a href="../about/">About</a></li></ul></nav></div></header>
-<main id="main" class="wrap">
-<div class="dochead"><h1>Documentation</h1><p class="lead">Install the 0.5.1 preview and train your first local app.</p></div>
-<div class="docs">
-  <nav aria-label="On this page" class="toc"><ul><li><a href="#install">Install</a></li><li><a href="#web">Web starter</a></li><li><a href="#train">Train and replay</a></li><li><a href="#operator">Operator tools</a></li><li><a href="#image-sorter">Image sorter roadmap</a></li><li><a href="#planned">Planned work</a></li></ul></nav>
-  <article class="prose" aria-label="Quickstart">
-    <section id="install"><h2>Install</h2>
-      <p>Use Python 3.11 or later. The project repository is private during the preview. Ask for collaborator access to clone it, or use the wheel if you’ve received a copy.</p>
-      <pre><code>python -m venv .venv
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="OPWEFT 0.8.3 getting started and model management documentation."><title>Documentation | OPWEFT</title><link rel="stylesheet" href="../site.css"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="../"><span class="mark" aria-hidden="true">◆</span>OPWEFT</a><nav aria-label="Main navigation"><ul><li><a href="../">Home</a></li><li><a href="./" aria-current="page">Documentation</a></li><li><a href="../developers/">Developer Updates</a></li><li><a href="../about/">About</a></li></ul></nav></div></header>
+<main id="main" class="wrap"><div class="pagehead"><p class="eyebrow">Developer documentation · v0.8.3</p><h1>Build at your own pace.</h1><p class="lead">A practical guide to local projects, model discovery, neural experiments, and transparent development.</p></div><article class="prose"><div class="note">These commands target the experimental 0.8.3 wheel and local development environment. The CLI includes real local integrations but is not a production-ready remote management service.</div>
+<section id="install"><h2>Install and create a project</h2><p>Install the wheel into a virtual environment. Replace the wheel path with the location on your own machine.</p><pre><code>python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install './operational_ai_kit-0.5.1-py3-none-any.whl[web]'</code></pre>
-      <p>The <code>[web]</code> extra installs the browser starter’s dependencies. From a source checkout, you can install the same extra with <code>python -m pip install -e '.[web]'</code>.</p>
-    </section>
-    <section id="web"><h2>Start a browser app</h2>
-      <pre><code>opai startproject my_web_ai --template web
-cd my_web_ai
-python manage.py web migrate
-python manage.py web train
-python manage.py web serve</code></pre>
-      <p>Open <code>http://127.0.0.1:8000</code>. The generated <code>project.toml</code> holds settings. A private <code>.env</code> holds the generated session signing secret, and <code>.env.example</code> documents its name. The starter serves on loopback and uses unencrypted SQLite storage.</p>
-    </section>
-    <section id="train"><h2>Train and replay</h2>
-      <p>Add <code>play a song</code> with the label <code>music</code> in the browser. Run <code>python manage.py web train</code> again from the project directory. Try “I want to hear a song” in chat and check the returned intent.</p>
-      <p>Training records the examples and replay cases used for each run. Chat uses the latest run that passed all replay cases. Chat messages and labeled examples have separate storage.</p>
-      <p>For the CLI starters, run <code>python manage.py train</code> and <code>python manage.py replay</code>. The browser workflow uses <code>web train</code> and its own SQLite records.</p>
-    </section>
-    <section id="operator"><h2>Operator tools</h2>
-      <p>Create an app with <code>opai startproject my_operator --template operator</code>. This starter allows Linux memory reporting and project file listing by default. Add <code>"archive"</code> to <code>operator.allow</code> in <code>project.toml</code> to permit archiving. Chat asks before writing an archive.</p>
-      <pre><code>python manage.py ops memory
-python manage.py ops files data</code></pre>
-    </section>
-    <section id="image-sorter"><h2>Local image sorter roadmap</h2>
-      <p><strong>Status: Planned.</strong> Opweft’s next build is a local dry run for sorting images into project folders. It will read a folder you choose and use filenames, available metadata, and text extracted locally from images to suggest destinations.</p>
-      <p>Each suggestion will show its evidence. Images with weak or conflicting clues will be marked for review. The dry run leaves the images in place. A later release is planned to apply approved moves, create missing category folders, prevent overwrites, and record enough information to undo a batch.</p>
-    </section>
-    <section id="planned"><h2>Planned work</h2>
-      <p>MCP connectors, per-tool authorization, and class-based database models are planned. The current web starter uses SQL in <code>models.py</code>, and tool execution is available through the local operator starter.</p>
-    </section>
-  </article>
-</div>
-</main>
-<footer><div class="wrap"><span>Opweft by Ryszard Bialach II</span><a href="https://github.com/ryszardbialach2cybersecurity-sudo/operational-ai-kit">GitHub · private preview</a></div></footer>
-</body>
-</html>
+python -m pip install ./opweft-0.8.3-py3-none-any.whl
+opai --version
+opai new studio --profile hybrid --apply
+cd studio
+python manage.py doctor</code></pre><p>Available profiles: <code>core</code>, <code>inference</code>, <code>neural</code>, <code>hybrid</code>. Project creation previews by default; <code>--apply</code> writes generated files.</p></section>
+<section id="model-management"><h2>Unified model management</h2><p>The local model registry separates model records, runtime deployments, and project aliases. Declared capabilities are not automatically verified.</p><pre><code>python manage.py models discover
+python manage.py models list
+python manage.py models checkpoints
+python manage.py models aliases
+python manage.py knowledge</code></pre><p><code>models discover</code> queries a local Ollama instance through its tags API. It does not download or launch models. <code>models checkpoints</code> registers OPWEFT neural checkpoint artifacts without deserializing their contents.</p><p>Register an alias after obtaining a real model ID from <code>models list</code>:</p><pre><code>python manage.py models alias \
+  --alias primary \
+  --model-id mdl_YOUR_MODEL_ID \
+  --capability language.generate</code></pre><p>Aliases are persisted for project use; automatic alias-based inference routing is not yet implemented.</p></section>
+<section id="inference"><h2>Local model inference</h2><p>For a model already installed and served by Ollama:</p><pre><code>ollama list
+python manage.py infer --provider ollama \
+  --model llama3.2:3b \
+  --prompt "Describe a neural network in two sentences."</code></pre><p>Use a model identifier actually present in <code>ollama list</code>. This preview restricts supported Ollama access to the local host.</p></section>
+<section id="neural"><h2>Neural development</h2><p>Install PyTorch separately for the training backend. A small XOR experiment is included as a reproducible smoke test—not a general benchmark of intelligence.</p><pre><code>python -m pip install torch
+python manage.py train --task xor --epochs 500 --seed 42
+python manage.py artifacts list
+python manage.py artifacts verify</code></pre></section>
+<section id="dashboard"><h2>Local developer dashboard</h2><pre><code>python manage.py runserver --debug</code></pre><p>Open <code>http://127.0.0.1:8765/</code> for the local developer dashboard or <code>/models</code> for the read-only inventory. Metadata writes currently use the CLI.</p></section>
+<section id="security"><h2>Security and current limitations</h2><p>Bind development interfaces to loopback. Do not expose them through public reverse proxies, port forwarding, or untrusted networks. Store API credentials outside distributable builds; secret-reference configuration is not yet a complete secrets manager.</p><p>Remote authenticated inference, production account management, full Django integration, automated model validation, and remote provisioning remain future work. Audit logs in this prototype are not tamper-proof against a privileged local attacker.</p></section>
+<section id="participate"><h2>Follow development</h2><p>Read the <a href="../developers/">Developer Updates</a> for verified milestones, limitations and the upcoming work. The <a href="https://github.com/ryszardbialach2cybersecurity-sudo/operational-ai-kit">source repository</a> is the natural place for contributing when public access and contribution guidelines are available.</p></section></article></main><footer><div class="wrap"><span>OPWEFT · Developer documentation</span><a href="../developers/">Release updates</a></div></footer></body></html>

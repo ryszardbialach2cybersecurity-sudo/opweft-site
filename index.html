@@ -1,41 +1,16 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Build local AI with Opweft, a Python framework for training, testing, and running applications on your own machine.">
-<title>Home | Opweft</title>
-<link rel="stylesheet" href="./site.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap bar"><a class="brand" href="./"><span class="mark" aria-hidden="true">◆</span>Opweft</a><nav aria-label="Main"><ul><li><a href="./" aria-current="page">Home</a></li><li><a href="./docs/">Documentation</a></li><li><a href="./about/">About</a></li></ul></nav></div></header>
-<main id="main" class="wrap">
-<section class="hero">
-  <div>
-    <p class="release">0.5.1 development preview</p>
-    <h1>Build AI that runs locally.</h1>
-    <p class="lead">Opweft is a Python framework for taking a small idea from training examples to a working app. Start with a template, test against known cases, and build on it as your project grows.</p>
-    <a class="button" href="./docs/">Read the documentation</a>
-  </div>
-  <div class="terminal">
-    <p>Train a browser app</p>
-    <pre><code>opai startproject my_web_ai --template web
-cd my_web_ai
-python manage.py web migrate
-python manage.py web train</code>
-<output>Run 1: 4 examples, 3/3 replay cases passed.</output></pre>
-  </div>
-</section>
-<section class="overview">
-  <h2>What you can build</h2>
-  <div class="features">
-    <section><h3>A local model</h3><p>Run intent classification or numeric prediction from the terminal. Replace the starter’s training and prediction functions with your own.</p></section>
-    <section><h3>A browser interface</h3><p>Add labeled examples through a form, train from SQLite, and chat with a model that passed your replay cases.</p></section>
-    <section><h3>A local operator</h3><p>Inspect memory, list project files, or archive a project folder using operations you explicitly enable.</p></section>
-  </div>
-</section>
-</main>
-<footer><div class="wrap"><span>Opweft by Ryszard Bialach II</span><a href="https://github.com/ryszardbialach2cybersecurity-sudo/operational-ai-kit">GitHub · private preview</a></div></footer>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="OPWEFT is a developer-first Python framework for local AI inference, neural network training, model management and observable projects."><title>OPWEFT | Build freely. Understand everything.</title><link rel="stylesheet" href="./site.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="./"><span class="mark" aria-hidden="true">◆</span>OPWEFT</a><nav aria-label="Main navigation"><ul><li><a href="./" aria-current="page">Home</a></li><li><a href="./docs/">Documentation</a></li><li><a href="./developers/">Developer Updates</a></li><li><a href="./about/">About</a></li></ul></nav></div></header>
+<main id="main" class="wrap"><section class="hero"><div><p class="eyebrow"><span class="spark" aria-hidden="true">✦</span> v0.8.3 · active developer preview</p><h1>Make ideas <span class="gradient">intelligent.</span></h1><p class="lead">A friendly Python workshop for building with pretrained AI, training your own neural networks, or doing both. Bring your models. Keep your tools. See what happened.</p><div class="buttons"><a class="button" href="./docs/">Start building</a><a class="button secondary" href="./developers/">What's new in 0.8.3</a></div></div><div class="terminal" aria-label="OPWEFT quick start"><div class="barline"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>developer@opweft ~ quickstart</div><pre><code>$ opai new studio --profile hybrid --apply
+$ cd studio
+$ python manage.py doctor
+$ python manage.py models discover
+$ python manage.py models list
+
+<span class="ok">✓ Connect existing models
+✓ Register neural checkpoints
+✓ Inspect resources and artifacts</span></code></pre></div></section>
+<section class="section"><p class="eyebrow">Pick your own starting point</p><h2>One framework. Four ways in.</h2><div class="grid two"><article class="card"><span class="tag">01 · Inference</span><h3>Bring an existing AI</h3><p>Connect local Ollama models or develop provider adapters. No neural training environment required.</p></article><article class="card"><span class="tag">02 · Neural</span><h3>Train something original</h3><p>Build and evaluate independent neural networks with versioned checkpoints and experiment evidence.</p></article><article class="card"><span class="tag">03 · Hybrid</span><h3>Let models collaborate</h3><p>Coordinate pretrained inference and your own trainable networks using declared capabilities.</p></article><article class="card"><span class="tag">04 · Core</span><h3>Start with the framework</h3><p>Develop project structure, APIs and interfaces first. Add AI capabilities when you're ready.</p></article></div></section>
+<section class="section"><p class="eyebrow">Built for the curious and careful</p><h2>Developer tools you can actually inspect.</h2><div class="grid"><article class="card"><h3>Model inventory</h3><p>Register model resources, deployments and project aliases without binding projects to one provider.</p></article><article class="card"><h3>Visible experiments</h3><p>Track trained checkpoints, hashes, inference history and model metadata.</p></article><article class="card"><h3>Debuggable by design</h3><p>Diagnose configurations, inspect artifacts, and audit development actions from local tools.</p></article></div><p class="small" style="margin-top:1.2rem">OPWEFT 0.8.3 is an experimental local developer release, not a production-hosted AI service. Provider capabilities require testing; cloud credentials and remote management are not provisioned by this website.</p></section>
+<section class="section"><div class="card"><p class="eyebrow">From the dev log</p><h2>Introducing the Universal Model Registry</h2><p>The 0.8.3 milestone adds discovery of locally installed Ollama models, metadata registration for PyTorch checkpoints, model aliases, deployment records and versioned OPWEFT knowledge.</p><div class="buttons"><a class="button" href="./developers/">Read developer updates</a><a class="button secondary" href="./docs/#model-management">Explore the documentation</a></div></div></section></main>
+<footer><div class="wrap"><span>OPWEFT · An independent developer project</span><span><a href="./developers/">Development log</a> · <a href="https://github.com/ryszardbialach2cybersecurity-sudo/operational-ai-kit">GitHub</a></span></div></footer></body></html>
